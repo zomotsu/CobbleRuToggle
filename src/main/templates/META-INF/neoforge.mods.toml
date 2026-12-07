@@ -1,15 +1,18 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
-license="${mod_license}"
+license="MIT"
+issueTrackerURL="https://github.com/JJJIssuss/CobbleRuToggle/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-authors="${mod_authors}"
+displayURL="https://github.com/JJJIssuss/CobbleRuToggle"
+authors="Zomotsu"
 description='''
-Клиентский мод: переключает язык (RU / EN) названий покемонов, атак, способностей и предметов Cobblemon и аддонов.
-Интерфейс, подсказки и описания всегда остаются на русском.
+Client-side mod for Russian-speaking players that provides toggleable Russian translations for Cobblemon and 16 addons.
+Allows independently switching Pokemon, move, ability, and battle item names between Russian and English while keeping UI, tooltips, and descriptions in Russian.
+Inactive when the game language is set to English.
 '''
 
 [[dependencies.${mod_id}]]
@@ -23,5 +26,12 @@ side="CLIENT"
 modId="minecraft"
 type="required"
 versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.${mod_id}]]
+modId="cobblemon"
+type="required"
+versionRange="[1.8.0,1.9.0)"
 ordering="NONE"
 side="CLIENT"

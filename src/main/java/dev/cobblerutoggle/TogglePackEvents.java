@@ -39,9 +39,10 @@ public final class TogglePackEvents {
                 return open(location);
             }
         };
-        // required + fixed on TOP: beats Cobblemon's own ru_ru.json and any user pack
+        // Optional, movable pack defaulting to TOP so players can enable/disable or reorder it
+        // alongside other Russian resource packs in the Resource Packs menu.
         Pack pack = Pack.readMetaAndCreate(info, supplier, PackType.CLIENT_RESOURCES,
-                new PackSelectionConfig(true, Pack.Position.TOP, true));
+                new PackSelectionConfig(false, Pack.Position.TOP, false));
         if (pack != null) {
             event.addRepositorySource(consumer -> consumer.accept(pack));
         }

@@ -1,0 +1,31 @@
+# Credits & Translation Notice
+
+All Russian (`ru_ru`) translations bundled in **CobbleRuToggle** are **original translations** created specifically for this mod. They are **not** copied from, derived from, or redistributed from any third-party translation mods or resource packs.
+
+All referenced mods, trademarks, and original English localization keys belong to their respective authors.
+
+## Translated Mod Namespaces (17)
+
+1. `cobblemon` — Cobblemon
+2. `mega_showdown` — Cobblemon: Mega Showdown
+3. `cobblemonraiddens` — Cobblemon Raid Dens
+4. `cobbreeding` — Cobbreeding
+5. `brecher_breeding` — Brecher's Breeding
+6. `cobblefurnies` — CobbleFurnies
+7. `cobbleloots` — CobbleLoots
+8. `cobbledex-rei-emi-jei` — Cobbledex (REI/EMI/JEI)
+9. `cobblemon_battle_tower` — Cobblemon Battle Tower
+10. `cobblemonopponents` — Cobblemon Opponents
+11. `cobblemonsizevariation` — Cobblemon Size Variation
+12. `cobbleworkers` — Cobbleworkers
+13. `cobblemon-environment-interactions` — Cobblemon Environment Interactions
+14. `createmonballsoverhaul` — Create: Monball's Overhaul
+15. `fightorflight` — Cobblemon: Fight or Flight
+16. `asymmetricbattles` — Asymmetric Battles
+17. `almost_perfect_legendary_ivs` — Almost Perfect Legendary IVs
+
+## Author & License
+
+- **Author**: Zomotsu
+- **License**: MIT ([LICENSE](LICENSE))
+- **Source**: https://github.com/JJJIssuss/CobbleRuToggle
