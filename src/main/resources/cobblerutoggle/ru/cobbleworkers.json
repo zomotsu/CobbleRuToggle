@@ -1,0 +1,11 @@
+{
+ "cobbleworkers.inventory_selector.added": "Хранилище выбрано складом работников",
+ "cobbleworkers.inventory_selector.out_of_range": "Вне зоны пастбища: хранилище должно быть не дальше %s блоков по горизонтали и %s по вертикали",
+ "cobbleworkers.inventory_selector.removed": "Хранилище больше не склад работников",
+ "cobbleworkers.ui.interact.rest": "Отдых",
+ "cobbleworkers.ui.rest.started": "Ваш покемон отдыхает",
+ "cobbleworkers.ui.rest.stopped": "Ваш покемон больше не отдыхает",
+ "item.cobbleworkers.worker_inventory_selector": "Выбор хранилища для работников",
+ "item.cobbleworkers.worker_inventory_selector.tooltip.fallback": "Пастбища без выбранного хранилища рядом используют любое ближайшее",
+ "item.cobbleworkers.worker_inventory_selector.tooltip.use": "Правый клик по хранилищу: выбрать или снять как склад работников"
+}

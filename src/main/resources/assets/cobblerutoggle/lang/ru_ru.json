@@ -1,0 +1,13 @@
+{
+  "cobblerutoggle.configuration.title": "CobbleRuToggle",
+  "cobblerutoggle.configuration.section.cobblerutoggle.common.toml": "CobbleRuToggle",
+  "cobblerutoggle.configuration.section.cobblerutoggle.client.toml": "Язык названий",
+  "cobblerutoggle.configuration.pokemon": "Названия покемонов",
+  "cobblerutoggle.configuration.pokemon.tooltip": "RU: русские названия. EN: оригинальные английские (включая формы).",
+  "cobblerutoggle.configuration.moves": "Названия атак",
+  "cobblerutoggle.configuration.moves.tooltip": "RU: русские названия. EN: оригинальные английские. Описания остаются на русском.",
+  "cobblerutoggle.configuration.abilities": "Названия способностей",
+  "cobblerutoggle.configuration.abilities.tooltip": "RU: русские названия. EN: оригинальные английские. Описания остаются на русском.",
+  "cobblerutoggle.configuration.items": "Названия держимых и боевых предметов",
+  "cobblerutoggle.configuration.items.tooltip": "Держимые предметы, ягоды, самоцветы, плиты, сферы, драйвы, мега-камни. Покеболы, еда и лекарства не затрагиваются."
+}

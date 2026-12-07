@@ -1,0 +1,8 @@
+{
+ "battletower.command.tasks.reset.failed": "Не удалось сбросить задания: %s",
+ "battletower.command.tasks.reset.none": "Нет выполненных или полученных заданий Башни битв, которые можно сбросить.",
+ "battletower.command.tasks.reset.player": "Ваши выполненные задания Башни битв сброшены (%d).",
+ "battletower.command.tasks.reset.player_required": "При запуске из консоли команде нужно указать игрока.",
+ "battletower.command.tasks.reset.self": "Ваши выполненные задания Башни битв сброшены.",
+ "battletower.command.tasks.reset.target": "Сброшено выполненных заданий Башни битв: %d, игрок %s."
+}

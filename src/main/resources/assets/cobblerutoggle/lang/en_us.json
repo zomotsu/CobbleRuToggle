@@ -1,0 +1,13 @@
+{
+  "cobblerutoggle.configuration.title": "CobbleRuToggle",
+  "cobblerutoggle.configuration.section.cobblerutoggle.common.toml": "CobbleRuToggle",
+  "cobblerutoggle.configuration.section.cobblerutoggle.client.toml": "Language of names",
+  "cobblerutoggle.configuration.pokemon": "Pokémon names",
+  "cobblerutoggle.configuration.pokemon.tooltip": "RU: Russian names. EN: original English names (including forms).",
+  "cobblerutoggle.configuration.moves": "Move names",
+  "cobblerutoggle.configuration.moves.tooltip": "RU: Russian names. EN: original English names. Descriptions stay Russian.",
+  "cobblerutoggle.configuration.abilities": "Ability names",
+  "cobblerutoggle.configuration.abilities.tooltip": "RU: Russian names. EN: original English names. Descriptions stay Russian.",
+  "cobblerutoggle.configuration.items": "Held and battle item names",
+  "cobblerutoggle.configuration.items.tooltip": "Held items, berries, gems, plates, orbs, drives, mega stones. Poké Balls, food and potions are not affected."
+}

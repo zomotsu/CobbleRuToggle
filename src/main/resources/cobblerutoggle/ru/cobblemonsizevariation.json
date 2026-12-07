@@ -1,0 +1,8 @@
+{
+ "item.cobblemonsizevariation.growth_essence": "Эссенция роста",
+ "item.cobblemonsizevariation.huge_essence": "Эссенция гигантизма",
+ "item.cobblemonsizevariation.normal_essence": "Эссенция обычного размера",
+ "item.cobblemonsizevariation.shrink_essence": "Эссенция уменьшения",
+ "item.cobblemonsizevariation.tiny_essence": "Эссенция малости",
+ "itemGroup.cobblemonsizevariation": "Размеры покемонов"
+}

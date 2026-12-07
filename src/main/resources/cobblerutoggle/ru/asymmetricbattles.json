@@ -1,0 +1,18 @@
+{
+ "asymmetricbattles.battle.types.horde": "Бой с ордой",
+ "asymmetricbattles.battle.types.pentuples": "Бой пять на пять",
+ "asymmetricbattles.battle.types.quadruples": "Бой четыре на четыре",
+ "asymmetricbattles.battle.types.raid": "Рейдовый бой",
+ "asymmetricbattles.battle.types.raid_doubles": "Двойной бой",
+ "asymmetricbattles.battle.types.raid_pentuples": "Бой пять на пять",
+ "asymmetricbattles.battle.types.raid_quadruples": "Бой четыре на четыре",
+ "asymmetricbattles.battle.types.raid_sextuples": "Бой шесть на шесть",
+ "asymmetricbattles.battle.types.raid_singles": "Одиночный бой",
+ "asymmetricbattles.battle.types.raid_triples": "Тройной бой",
+ "asymmetricbattles.battle.types.sextuples": "Бой шесть на шесть",
+ "asymmetricbattles.config.enable_debug": "Отладка",
+ "asymmetricbattles.config.enable_pvp_challenges": "Вызовы PvP",
+ "asymmetricbattles.mod.title": "Asymmetric Battles API",
+ "cobblemon.battle.invalid_dummy": "Попытка начать бой без хотя бы одного участника с одной из сторон.",
+ "cobblemon.battle.pokeball_not_alone": "Дикого покемона можно поймать, только когда он остался один!"
+}
