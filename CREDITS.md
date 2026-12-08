@@ -24,8 +24,15 @@ All referenced mods, trademarks, and original English localization keys belong t
 16. `asymmetricbattles` — Asymmetric Battles
 17. `almost_perfect_legendary_ivs` — Almost Perfect Legendary IVs
 
+## Additional Addon Keys
+
+These are not separate namespaces: their keys use the `cobblemon` language file, so their translations are bundled in `cobblemon.json`.
+
+- `zamega` — zamega (ZA Mega Evolutions) by Yajat, Navas
+- `ccc` — CCC resource pack
+
 ## Author & License
 
 - **Author**: Zomotsu
 - **License**: MIT ([LICENSE](LICENSE))
-- **Source**: https://github.com/JJJIssuss/CobbleRuToggle
+- **Source**: https://github.com/zomotsu/CobbleRuToggle

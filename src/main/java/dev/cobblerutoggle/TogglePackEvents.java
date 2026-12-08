@@ -39,10 +39,10 @@ public final class TogglePackEvents {
                 return open(location);
             }
         };
-        // Optional, movable pack defaulting to TOP so players can enable/disable or reorder it
-        // alongside other Russian resource packs in the Resource Packs menu.
+        // Required (always enabled) but not fixed: starts on TOP, and players can still move
+        // other Russian resource packs above it in the Resource Packs menu.
         Pack pack = Pack.readMetaAndCreate(info, supplier, PackType.CLIENT_RESOURCES,
-                new PackSelectionConfig(false, Pack.Position.TOP, false));
+                new PackSelectionConfig(true, Pack.Position.TOP, false));
         if (pack != null) {
             event.addRepositorySource(consumer -> consumer.accept(pack));
         }

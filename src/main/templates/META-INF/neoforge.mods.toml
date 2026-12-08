@@ -1,13 +1,13 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="MIT"
-issueTrackerURL="https://github.com/JJJIssuss/CobbleRuToggle/issues"
+issueTrackerURL="https://github.com/zomotsu/CobbleRuToggle/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-displayURL="https://github.com/JJJIssuss/CobbleRuToggle"
+displayURL="https://github.com/zomotsu/CobbleRuToggle"
 authors="Zomotsu"
 description='''
 Client-side mod for Russian-speaking players that provides toggleable Russian translations for Cobblemon and 16 addons.

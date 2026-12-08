@@ -12,20 +12,20 @@ Designed for Russian-speaking players who want Russian UI, tooltips, and descrip
   - **Ability names** (ability descriptions remain in Russian)
   - **Held and battle item names** (held items, berries, gems, plates, orbs, drives, mega stones; Poké Balls, food, and potions remain in Russian)
 - **Russian UI & tooltips**: menus, prompts, and descriptions stay in Russian regardless of category toggles.
-- **Flexible virtual resource pack**: the built-in `CobbleRuToggle` resource pack is optional and movable in **Options → Resource Packs**, so you can enable, disable, or reorder it alongside other Russian resource packs without conflicts.
+- **Movable built-in resource pack**: the `CobbleRuToggle` pack is enabled out of the box and starts at the top. It cannot be switched off in **Options → Resource Packs**, but it is not locked in place: move another Russian resource pack above it to let that pack take priority.
 - **Client-side only**: does not need to be installed on servers.
 
 ## Requirements
 
 - **Minecraft**: `1.21.1`
-- **Mod Loader**: NeoForge `21.1.x`
+- **Mod Loader**: NeoForge `21.1.267`
 - **Required Mod**: Cobblemon `1.8.x`
 
 ## Installation & Usage
 
 1. Place the `cobblerutoggle` `.jar` file into your `.minecraft/mods` folder.
 2. Launch Minecraft with the Russian language selected (`Русский (Россия)`).
-3. Open **Options → Resource Packs** and enable the built-in **CobbleRuToggle** pack (you can freely move it above or below other resource packs).
+3. The built-in **CobbleRuToggle** pack is already enabled. To give another resource pack priority, move it above CobbleRuToggle in **Options → Resource Packs**.
 4. Open **Mods → CobbleRuToggle → Config** (or edit `config/cobblerutoggle-client.toml`) to toggle each category between `RU` and `EN`.
 
 ## Translated Mods
@@ -44,5 +44,5 @@ Released under the [MIT License](LICENSE). Copyright © 2026 Zomotsu.
 
 - Позволяет независимо переключать язык (**RU / EN**) для **названий покемонов**, **атак**, **способностей** и **боевых/удерживаемых предметов** через меню **Моды → CobbleRuToggle → Настройки** (перезагрузка ресурсов происходит автоматически).
 - Интерфейс, подсказки и описания всегда остаются на русском языке.
-- Встроенный ресурспак **CobbleRuToggle** можно включать, отключать и перемещать в меню **Настройки → Наборы ресурсов**, чтобы он не конфликтовал с другими русификаторами.
+- Встроенный ресурспак **CobbleRuToggle** включён сразу после установки. Отключить его в меню **Настройки → Наборы ресурсов** нельзя, но он не закреплён: поставьте другой русификатор выше, и приоритет будет у него. Чтобы убрать перевод полностью, удалите мод.
 - Полный список всех 17 переведённых пространств имён приведён в [CREDITS.md](CREDITS.md).
