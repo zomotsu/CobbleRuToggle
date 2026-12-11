@@ -7,6 +7,7 @@ issueTrackerURL="https://github.com/zomotsu/CobbleRuToggle/issues"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+logoFile="logo.png"
 displayURL="https://github.com/zomotsu/CobbleRuToggle"
 authors="Zomotsu"
 description='''
