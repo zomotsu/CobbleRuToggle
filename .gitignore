@@ -8,3 +8,6 @@ out/
 .vscode/
 _ref/
 _backups/
+
+# Release prep (not for the public repository)
+_share/

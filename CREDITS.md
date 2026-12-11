@@ -1,6 +1,6 @@
 # Credits & Translation Notice
 
-All Russian (`ru_ru`) translations bundled in **CobbleRuToggle** are **original translations** created specifically for this mod. They are **not** copied from, derived from, or redistributed from any third-party translation mods or resource packs.
+All Russian (`ru_ru`) translations bundled in **CobbleRuToggle** are **original translations by Zomotsu**. The same translations were first published by Zomotsu in the resource pack "Русский перевод модов Just POKEMON"; CobbleRuToggle repackages that work by the same author. They are **not** copied from, derived from, or redistributed from any third-party translation mods or resource packs, nor from the official Russian files of the translated mods.
 
 All referenced mods, trademarks, and original English localization keys belong to their respective authors.
 
@@ -19,7 +19,7 @@ All referenced mods, trademarks, and original English localization keys belong t
 11. `cobblemonsizevariation` — Cobblemon Size Variation
 12. `cobbleworkers` — Cobbleworkers
 13. `cobblemon-environment-interactions` — Cobblemon Environment Interactions
-14. `createmonballsoverhaul` — Create: Monball's Overhaul
+14. `createmonballsoverhaul` — Create: Cobblemon Balls Overhaul
 15. `fightorflight` — Cobblemon: Fight or Flight
 16. `asymmetricbattles` — Asymmetric Battles
 17. `almost_perfect_legendary_ivs` — Almost Perfect Legendary IVs
