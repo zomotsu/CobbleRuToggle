@@ -10,7 +10,6 @@ import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
 
 import java.util.Optional;
 import java.util.Set;
@@ -31,10 +30,8 @@ public final class TogglePackEvents {
     private TogglePackEvents() {
     }
 
-    public static void onAddPackFinders(AddPackFindersEvent event) {
-        if (event.getPackType() != PackType.CLIENT_RESOURCES) {
-            return;
-        }
+    /** The virtual pack, for the client resource packs; null if it cannot be created. */
+    public static Pack createPack() {
         PackLocationInfo info = new PackLocationInfo(PACK_ID, Component.literal("CobbleRuToggle"), PackSource.BUILT_IN, Optional.empty());
         Pack.ResourcesSupplier supplier = new Pack.ResourcesSupplier() {
             @Override
@@ -49,11 +46,8 @@ public final class TogglePackEvents {
         };
         // Required (always enabled) but not fixed: starts on TOP, and players can still move
         // other Russian resource packs above it in the Resource Packs menu.
-        Pack pack = Pack.readMetaAndCreate(info, supplier, PackType.CLIENT_RESOURCES,
+        return Pack.readMetaAndCreate(info, supplier, PackType.CLIENT_RESOURCES,
                 new PackSelectionConfig(true, Pack.Position.TOP, false));
-        if (pack != null) {
-            event.addRepositorySource(consumer -> consumer.accept(pack));
-        }
     }
 
     private static PackResources open(PackLocationInfo location) {
@@ -86,7 +80,7 @@ public final class TogglePackEvents {
         }
     }
 
-    /** NeoForge's config screens: the mod list entry, its sections and its list editors. */
+    /** The config screens (NeoForge's, or the same classes from Forge Config API Port on Fabric). */
     private static boolean isConfigScreen(Screen screen) {
         return screen instanceof ConfigurationScreen || screen instanceof ConfigurationScreen.ConfigurationSectionScreen;
     }

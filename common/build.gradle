@@ -1,0 +1,35 @@
+// Code shared by NeoForge and Fabric. This project exists for the IDE and the unit tests: the loader projects
+// compile these sources again into their own jars, and the Fabric build is what proves the code uses no
+// NeoForge API. (Compiled against NeoForge because the config classes, ModConfigSpec and ConfigurationScreen,
+// come from it; on Fabric, Forge Config API Port ships the same classes.)
+plugins {
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+base {
+    archivesName = "${mod_id}-common"
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+}
+
+// Unit tests of the pure key rules: no game on the test classpath.
+dependencies {
+    testImplementation platform("org.junit:junit-bom:5.11.4")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.named("test", Test) {
+    useJUnitPlatform()
+    testLogging { events "failed"; exceptionFormat "full" }
+}
+
+// Nothing to publish from here: the NeoForge and Fabric jars contain this code.
+tasks.named("jar") { enabled = false }

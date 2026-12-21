@@ -5,8 +5,6 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import net.neoforged.fml.ModList;
-import net.neoforged.neoforgespi.language.IModFileInfo;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -120,11 +118,7 @@ public final class LangRepository {
             return english;
         }
         Map<String, Map<String, String>> map = new HashMap<>();
-        for (IModFileInfo info : ModList.get().getModFiles()) {
-            Path assets = info.getFile().findResource("assets");
-            if (!Files.isDirectory(assets)) {
-                continue;
-            }
+        for (Path assets : Platform.get().modAssetDirectories()) {
             try (Stream<Path> dirs = Files.list(assets)) {
                 for (Path dir : (Iterable<Path>) dirs::iterator) {
                     Path file = dir.resolve("lang").resolve("en_us.json");

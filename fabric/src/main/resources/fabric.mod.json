@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "Client-side mod for Russian-speaking players that provides toggleable Russian translations for Cobblemon and 16 addons. Allows independently switching Pokemon, move, ability, and battle item names between Russian and English while keeping UI, tooltips, and descriptions in Russian. Inactive when the game language is set to English.",
+  "authors": ["${mod_authors}"],
+  "contact": {
+    "homepage": "https://github.com/zomotsu/CobbleRuToggle",
+    "sources": "https://github.com/zomotsu/CobbleRuToggle",
+    "issues": "https://github.com/zomotsu/CobbleRuToggle/issues"
+  },
+  "license": "${mod_license}",
+  "icon": "logo.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.cobblerutoggle.CobbleRuToggleFabric"]
+  },
+  "mixins": ["cobblerutoggle.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "cobblemon": ">=1.8.0 <1.9.0",
+    "forgeconfigapiport": ">=21.1.0"
+  }
+}

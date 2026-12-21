@@ -33,6 +33,6 @@ side="CLIENT"
 [[dependencies.${mod_id}]]
 modId="cobblemon"
 type="required"
-versionRange="[1.8.0,1.9.0)"
+versionRange="${cobblemon_version_range}"
 ordering="NONE"
 side="CLIENT"
