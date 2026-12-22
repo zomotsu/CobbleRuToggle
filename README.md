@@ -1,6 +1,6 @@
 # CobbleRuToggle
 
-Client-side NeoForge mod for Minecraft 1.21.1 that provides toggleable Russian translations for **Cobblemon** and **16 Cobblemon addons**.
+Client-side mod for Minecraft 1.21.1 (NeoForge and Fabric) that provides toggleable Russian translations for **Cobblemon** and **16 Cobblemon addons**.
 
 Designed for Russian-speaking players who want Russian UI, tooltips, and descriptions while keeping the freedom to switch Pokémon, move, ability, or battle item names back to English (e.g., for easier wiki lookups and competitive play). When the Minecraft client language is set to English, this mod is inactive.
 
@@ -18,15 +18,17 @@ Designed for Russian-speaking players who want Russian UI, tooltips, and descrip
 ## Requirements
 
 - **Minecraft**: `1.21.1`
-- **Mod Loader**: NeoForge `21.1.267`
+- **Mod Loader**, one of:
+  - NeoForge `21.1.267` or newer
+  - Fabric Loader `0.17.2` or newer with Fabric API. Forge Config API Port is bundled in the jar; Mod Menu is optional and opens the config screen
 - **Required Mod**: Cobblemon `1.8.x`
 
 ## Installation & Usage
 
-1. Place the `cobblerutoggle` `.jar` file into your `.minecraft/mods` folder.
+1. Place the `.jar` for your loader (`cobblerutoggle-neoforge-…` or `cobblerutoggle-fabric-…`) into your `.minecraft/mods` folder.
 2. Launch Minecraft with the Russian language selected (`Русский (Россия)`).
 3. The built-in **CobbleRuToggle** pack is already enabled. To give another resource pack priority, move it above CobbleRuToggle in **Options → Resource Packs**.
-4. Open **Mods → CobbleRuToggle → Config** (or edit `config/cobblerutoggle-client.toml`) to toggle each category between `RU` and `EN`.
+4. Open **Mods → CobbleRuToggle → Config** (on Fabric this needs Mod Menu; or edit `config/cobblerutoggle-client.toml`) to toggle each category between `RU` and `EN`.
 
 ## Translated Mods
 
@@ -40,9 +42,9 @@ Released under the [MIT License](LICENSE). Copyright © 2026 Zomotsu.
 
 ## Русский
 
-**CobbleRuToggle** — клиентский мод для Minecraft 1.21.1 (NeoForge) для русскоязычных игроков, добавляющий переключаемый русский перевод для **Cobblemon** и **16 аддонов**. На английском клиенте мод не активен.
+**CobbleRuToggle** — клиентский мод для Minecraft 1.21.1 (NeoForge и Fabric) для русскоязычных игроков, добавляющий переключаемый русский перевод для **Cobblemon** и **16 аддонов**. На английском клиенте мод не активен.
 
-- Позволяет независимо переключать язык (**RU / EN**) для **названий покемонов**, **атак**, **способностей** и **боевых/удерживаемых предметов** через меню **Моды → CobbleRuToggle → Настройки** (перезагрузка ресурсов происходит автоматически).
+- Позволяет независимо переключать язык (**RU / EN**) для **названий покемонов**, **атак**, **способностей** и **боевых/удерживаемых предметов** через меню **Моды → CobbleRuToggle → Настройки** (на Fabric нужен Mod Menu; перезагрузка ресурсов происходит автоматически).
 - Интерфейс, подсказки и описания всегда остаются на русском языке.
 - Встроенный ресурспак **CobbleRuToggle** включён сразу после установки. Отключить его в меню **Настройки → Наборы ресурсов** нельзя, но он не закреплён: поставьте другой русификатор выше, и приоритет будет у него. Чтобы убрать перевод полностью, удалите мод.
 - Полный список всех 17 переведённых пространств имён приведён в [CREDITS.md](CREDITS.md).
