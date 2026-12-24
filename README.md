@@ -28,7 +28,7 @@ Designed for Russian-speaking players who want Russian UI, tooltips, and descrip
 1. Place the `.jar` for your loader (`cobblerutoggle-neoforge-…` or `cobblerutoggle-fabric-…`) into your `.minecraft/mods` folder.
 2. Launch Minecraft with the Russian language selected (`Русский (Россия)`).
 3. The built-in **CobbleRuToggle** pack is already enabled. To give another resource pack priority, move it above CobbleRuToggle in **Options → Resource Packs**.
-4. Open **Mods → CobbleRuToggle → Config** (on Fabric this needs Mod Menu; or edit `config/cobblerutoggle-client.toml`) to toggle each category between `RU` and `EN`.
+4. Open **Mods → CobbleRuToggle → Config** (on Fabric this needs Mod Menu; or edit `config/cobblerutoggle-client.toml`) to switch each category between **Russian** and **English** (`RU` and `EN` in the file).
 
 ## Translated Mods
 
