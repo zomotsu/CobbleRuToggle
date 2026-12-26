@@ -1,8 +1,14 @@
 # CobbleRuToggle
 
+![CobbleRuToggle: Russian Cobblemon, names in RU or EN](docs/cover.jpg)
+
 Client-side mod for Minecraft 1.21.1 (NeoForge and Fabric) that provides toggleable Russian translations for **Cobblemon** and **16 Cobblemon addons**.
 
 Designed for Russian-speaking players who want Russian UI, tooltips, and descriptions while keeping the freedom to switch Pokémon, move, ability, or battle item names back to English (e.g., for easier wiki lookups and competitive play). When the Minecraft client language is set to English, this mod is inactive.
+
+| Pokémon names: RU or EN | English moves, Russian descriptions |
+|:---:|:---:|
+| ![Pikachu and Charmander with Russian and English names](docs/names.jpg) | ![The summary screen with Russian and English move names](docs/moves.jpg) |
 
 ## Features
 
