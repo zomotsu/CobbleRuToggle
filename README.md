@@ -42,7 +42,7 @@ Includes original Russian translations for **17 mod namespaces** (Cobblemon + 16
 
 ## Support
 
-The mod is free. If you enjoy it, you can [support me on Ko-fi](https://ko-fi.com/zomotsu).
+The mod is free. If you enjoy it, you can [support me on Boosty](https://boosty.to/zomotsu).
 
 ## License
 
@@ -59,4 +59,4 @@ Released under the [MIT License](LICENSE). Copyright © 2026 Zomotsu.
 - Встроенный ресурспак **CobbleRuToggle** включён сразу после установки. Отключить его в меню **Настройки → Наборы ресурсов** нельзя, но он не закреплён: поставьте другой русификатор выше, и приоритет будет у него. Чтобы убрать перевод полностью, удалите мод.
 - Полный список всех 17 переведённых пространств имён приведён в [CREDITS.md](CREDITS.md).
 
-Мод бесплатный. Если он вам нравится, можно [поддержать меня на Ko-fi](https://ko-fi.com/zomotsu).
+Мод бесплатный. Если он вам нравится, можно [поддержать меня на Boosty](https://boosty.to/zomotsu).
