@@ -1,7 +1,6 @@
 package dev.cobblerutoggle;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackType;
@@ -9,10 +8,9 @@ import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackSelectionConfig;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.repository.PackSource;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 
+import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 
 /** Registers the virtual pack and reloads resources when the config changes. */
 public final class TogglePackEvents {
@@ -21,11 +19,9 @@ public final class TogglePackEvents {
      * with the same id replace each other in the pack repository.
      */
     private static final String PACK_ID = CobbleRuToggle.MOD_ID + ":virtual_lang";
-    /** The only language this pack serves files for. */
-    private static final String RUSSIAN = "ru_ru";
 
-    /** Categories the currently loaded pack was built with; {@code null} until the pack is first opened. */
-    private static volatile Set<Category> applied;
+    /** What the currently loaded texts were built with; {@code null} until a language is loaded. */
+    private static volatile NameState applied;
 
     private TogglePackEvents() {
     }
@@ -45,43 +41,62 @@ public final class TogglePackEvents {
             }
         };
         // Required (always enabled) but not fixed: starts on TOP, and players can still move
-        // other Russian resource packs above it in the Resource Packs menu.
+        // other language packs above it in the Resource Packs menu.
         return Pack.readMetaAndCreate(info, supplier, PackType.CLIENT_RESOURCES,
                 new PackSelectionConfig(true, Pack.Position.TOP, false));
     }
 
     private static PackResources open(PackLocationInfo location) {
-        Set<Category> disabled = LangRepository.currentDisabled();
-        applied = disabled;
-        return new TogglePackResources(location, LangRepository.build(disabled));
+        return new TogglePackResources(location);
+    }
+
+    /** Files of the pack for a language, by the current settings. The game reads them while it loads the language. */
+    static Map<String, byte[]> contents(String language) {
+        if (!LangRepository.supports(language)) {
+            return Map.of();
+        }
+        NameState state = LangRepository.currentState(language);
+        applied = state;
+        return LangRepository.build(language, state);
+    }
+
+    /** Code of the game language, such as {@code ru_ru}; null while the game is still starting. */
+    static String selectedLanguage() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc == null || mc.getLanguageManager() == null ? null : mc.getLanguageManager().getSelected();
     }
 
     /**
-     * Reloads resources (same as F3+T) once the config differs from what the pack was built with. Runs on the client
-     * thread. Never while a config screen is open (each click there changes the config at once, so Undo or switching
-     * back and forth must not cost a reload), never during a reload, and only with Russian selected: the pack has no
-     * other language, and choosing Russian later reloads the resources anyway, which rebuilds the pack.
+     * Reloads resources (same as F3+T) once the settings differ from what the pack was built with. Runs on the client
+     * thread. Never while the settings are open (each click there changes the config at once, so switching
+     * back and forth must not cost a reload), never during a reload, and not in English: nothing to switch there, and
+     * choosing another language later reloads the resources anyway.
      */
     public static void reloadIfChanged() {
-        Set<Category> built = applied;
-        if (built == null) {
-            return;
-        }
         Minecraft mc = Minecraft.getInstance();
-        if (mc.getOverlay() != null || isConfigScreen(mc.screen)
-                || !RUSSIAN.equalsIgnoreCase(mc.getLanguageManager().getSelected())) {
+        if (mc.screen instanceof SettingsScreen) {
+            QuickSwitch.reset();
             return;
         }
-        Set<Category> wanted = LangRepository.currentDisabled();
+        NameState built = applied;
+        String language = selectedLanguage();
+        if (built == null || mc.getOverlay() != null || !LangRepository.supports(language)) {
+            return;
+        }
+        NameState wanted = LangRepository.currentState(language);
         if (!built.equals(wanted)) {
             applied = wanted;
-            CobbleRuToggle.LOGGER.info("Name languages changed (EN: {}), reloading resources", wanted);
+            CobbleRuToggle.LOGGER.info("Name languages changed ({}), reloading resources", wanted.names());
             mc.reloadResourcePacks();
         }
     }
 
-    /** The config screens (NeoForge's, or the same classes from Forge Config API Port on Fabric). */
-    private static boolean isConfigScreen(Screen screen) {
-        return screen instanceof ConfigurationScreen || screen instanceof ConfigurationScreen.ConfigurationSectionScreen;
+    /**
+     * Reloads only the texts, without the loading screen. Recipe viewers index names on a full reload, but the search
+     * in both languages gives them both names anyway.
+     */
+    static void reloadLanguage() {
+        Minecraft mc = Minecraft.getInstance();
+        mc.getLanguageManager().onResourceManagerReload(mc.getResourceManager());
     }
 }

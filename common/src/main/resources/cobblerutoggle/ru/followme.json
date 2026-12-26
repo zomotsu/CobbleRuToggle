@@ -1,0 +1,10 @@
+{
+  "category.followme.general": "FollowMe",
+  "key.followme.toggle": "Следовать за мной (вкл/выкл)",
+  "text.autoconfig.followme.title": "Настройки FollowMe",
+  "text.autoconfig.followme.option.showFriendshipIndicator": "Показ дружбы",
+  "text.autoconfig.followme.option.showFriendshipIndicator.@Tooltip": "Показывает сердечко с +N над покемоном и в списке команды, когда дружба растёт.",
+  "text.autoconfig.followme.option.playDollTransformSound": "Звук превращения в куклу",
+  "text.autoconfig.followme.option.playDollTransformSound.@Tooltip": "Проигрывает звук, когда покемон на ходу превращается в куклу Подмены и обратно.",
+  "subtitles.followme.hideseek_cry": "Крик покемона"
+}

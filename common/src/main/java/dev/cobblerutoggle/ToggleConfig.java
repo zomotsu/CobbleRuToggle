@@ -2,14 +2,25 @@ package dev.cobblerutoggle;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Client config: one RU/EN switch per category. */
+import java.util.EnumMap;
+import java.util.Map;
+
+/** Client config: one language switch per category, and the search in both languages. */
 public final class ToggleConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
+    private static final Map<Category, ModConfigSpec.EnumValue<Lang>> VALUES = new EnumMap<>(Category.class);
 
-    private static final ModConfigSpec.EnumValue<Lang> POKEMON = define("pokemon");
-    private static final ModConfigSpec.EnumValue<Lang> MOVES = define("moves");
-    private static final ModConfigSpec.EnumValue<Lang> ABILITIES = define("abilities");
-    private static final ModConfigSpec.EnumValue<Lang> ITEMS = define("items");
+    static {
+        VALUES.put(Category.POKEMON, define("pokemon"));
+        VALUES.put(Category.MOVES, define("moves"));
+        VALUES.put(Category.ABILITIES, define("abilities"));
+        VALUES.put(Category.ITEMS, define("items"));
+        VALUES.put(Category.NATURES, define("natures"));
+    }
+
+    private static final ModConfigSpec.BooleanValue SEARCH = BUILDER
+            .comment("Search finds Pokemon, moves, abilities and items by both names: English and in the game language")
+            .translation(CobbleRuToggle.MOD_ID + ".configuration.search").define("search_both_languages", true);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 
@@ -17,20 +28,42 @@ public final class ToggleConfig {
     }
 
     private static ModConfigSpec.EnumValue<Lang> define(String name) {
-        return BUILDER.translation(CobbleRuToggle.MOD_ID + ".configuration." + name).defineEnum(name, Lang.RU);
+        return BUILDER.comment("Language of the names of " + name + ": NATIVE - the game language, EN - English, BOTH - both at once")
+                .translation(CobbleRuToggle.MOD_ID + ".configuration." + name).defineEnum(name, Lang.NATIVE);
     }
 
-    /** Current value of a category; RU while the config is not loaded yet. */
+    /** Current value of a category; the game language while the config is not loaded yet. */
     public static Lang get(Category category) {
         try {
-            return switch (category) {
-                case POKEMON -> POKEMON.get();
-                case MOVES -> MOVES.get();
-                case ABILITIES -> ABILITIES.get();
-                case ITEMS -> ITEMS.get();
-            };
+            return VALUES.get(category).get();
         } catch (IllegalStateException notLoaded) {
-            return Lang.RU;
+            return Lang.NATIVE;
         }
+    }
+
+    static void set(Category category, Lang lang) {
+        VALUES.get(category).set(lang);
+    }
+
+    /** Whether searches find things by both names, whichever is shown. */
+    public static boolean searchBoth() {
+        try {
+            return SEARCH.get();
+        } catch (IllegalStateException notLoaded) {
+            return true;
+        }
+    }
+
+    static void setSearchBoth(boolean both) {
+        SEARCH.set(both);
+    }
+
+    /** Current values of all categories. */
+    public static Map<Category, Lang> all() {
+        Map<Category, Lang> map = new EnumMap<>(Category.class);
+        for (Category c : Category.values()) {
+            map.put(c, get(c));
+        }
+        return map;
     }
 }

@@ -1,0 +1,11 @@
+{
+  "patapoke.ui.interact.pet": "Погладить",
+  "message.patapoke.petting.unavailable": "Покемона пока нельзя погладить.",
+  "message.patapoke.petting.not_owner": "Гладить можно только своих покемонов.",
+  "message.patapoke.petting.busy": "Этот покемон сейчас занят.",
+  "message.patapoke.petting.friendship_gain": "Дружба с вашим напарником выросла на %s!",
+  "config.patapoke.title": "Pet a Poke",
+  "config.patapoke.animation_length": "Длительность анимации (секунды)",
+  "config.patapoke.friendship_gain": "Прирост дружбы за раз",
+  "config.patapoke.cooldown": "Перерыв (секунды)"
+}

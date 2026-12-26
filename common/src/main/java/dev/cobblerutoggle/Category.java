@@ -5,5 +5,6 @@ public enum Category {
     POKEMON,
     MOVES,
     ABILITIES,
-    ITEMS
+    ITEMS,
+    NATURES
 }

@@ -1,0 +1,11 @@
+{
+ "key.categories.cobblemonrizetweaks": "RIzeTweaks",
+ "key.cobblemonrizetweaks.jumpPCBox": "Переход к боксу ПК",
+ "text.autoconfig.cobblemonrizetweaks.category.RIzeTweaks": "RIzeTweaks",
+ "text.autoconfig.cobblemonrizetweaks.option.HAHightlighter": "Подсветка скрытой способности",
+ "text.autoconfig.cobblemonrizetweaks.option.battleGUIStyle": "Вид подсказок к приёмам",
+ "text.autoconfig.cobblemonrizetweaks.option.pcBoxJump": "Быстрый переход между боксами ПК",
+ "text.autoconfig.cobblemonrizetweaks.option.summaryTabScroll": "Прокрутка вкладок сводки",
+ "text.autoconfig.cobblemonrizetweaks.option.typeChanges": "Показывать смену типа в бою",
+ "text.autoconfig.cobblemonrizetweaks.title": "Настройки Cobblemon RIzeTweaks"
+}

@@ -58,7 +58,7 @@ class KeyRulesTest {
             "item.cobblemon.poke_ball", "item.cobblemon.ultra_ball", "item.cobblemon.fire_stone",
             "item.cobblemon.potion", "item.cobblemon.max_revive", "item.cobblemon.candied_berry",
             "item.cobblemon.berry_juice", "item.cobblemon.lava_cookie", "item.cobblemon.rare_candy",
-            "item.cobblemon.hp_up", "item.cobblemon.health_feather", "item.cobblemon.timid_mint",
+            "item.cobblemon.hp_up", "item.cobblemon.health_feather",
             "item.mega_showdown.mega_bracelet", "item.mega_showdown.z_ring", "item.mega_showdown.fire_tera_shard",
             "item.mega_showdown.tera_orb", "item.mega_showdown.keystone", "item.mega_showdown.blank_z",
             "item.mega_showdown.dynamax_band", "item.createmonballsoverhaul.something"})

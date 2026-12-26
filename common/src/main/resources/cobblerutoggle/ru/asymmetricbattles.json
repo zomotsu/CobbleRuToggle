@@ -14,5 +14,21 @@
  "asymmetricbattles.config.enable_pvp_challenges": "Вызовы PvP",
  "asymmetricbattles.mod.title": "Asymmetric Battles API",
  "cobblemon.battle.invalid_dummy": "Попытка начать бой без хотя бы одного участника с одной из сторон.",
- "cobblemon.battle.pokeball_not_alone": "Дикого покемона можно поймать, только когда он остался один!"
+ "cobblemon.battle.pokeball_not_alone": "Дикого покемона можно поймать, только когда он остался один!",
+ "asymmetricbattles.ui.interact.join": "Вступить в битву",
+ "cobblemon.join.sent": "Вы попросились в битву, игрок: %1$s.",
+ "cobblemon.join.received": "%1$s просится в вашу битву.",
+ "cobblemon.join.accept.sender": "%1$s принимает вас в битву!",
+ "cobblemon.join.accept.receiver": "Вы приняли в битву игрока %1$s!",
+ "cobblemon.join.decline.sender": "%1$s не принимает вас в битву...",
+ "cobblemon.join.decline.receiver": "Вы не приняли в битву игрока %1$s.",
+ "cobblemon.join.expired.sender": "Время вашей просьбы о вступлении вышло, игрок: %1$s!",
+ "cobblemon.join.expired.receiver": "Время просьбы о вступлении вышло, игрок: %1$s!",
+ "cobblemon.join.canceled.sender": "Вы отменили просьбу о вступлении, игрок: %1$s.",
+ "cobblemon.join.canceled.receiver": "%1$s отменяет просьбу о вступлении...",
+ "cobblemon.join.error.insufficient_pokemon.other": "%1$s: нет покемонов для битвы!",
+ "cobblemon.join.error.insufficient_pokemon.self": "У вас нет покемонов для битвы!",
+ "cobblemon.join.error.duplicate": "Вы уже отправили просьбу, игрок: %1$s.",
+ "cobblemon.join.error.pending": "%1$s уже ждёт вашего ответа.",
+ "cobblemon.join.error.no_space": "В этой битве больше нет места!"
 }

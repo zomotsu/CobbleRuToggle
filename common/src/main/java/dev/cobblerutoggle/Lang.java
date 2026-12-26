@@ -7,7 +7,10 @@ import java.util.Locale;
 
 /** Language of a category's names. Shown as a cycle button in the config screen. */
 public enum Lang implements TranslatableEnum {
-    RU,
+    /** The language the game is set to. Called RU before 2.0.0: an old config value falls back to this default. */
+    NATIVE,
+    /** Both: {@code Чаризард (Charizard)}. */
+    BOTH,
     EN;
 
     @Override

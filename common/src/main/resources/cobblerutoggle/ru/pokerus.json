@@ -1,0 +1,10 @@
+{
+  "pokerus.notifications.pokerus.gained": "%1$s заражается покерусом!",
+  "pokerus.notifications.pokerus.cured": "%1$s больше не болеет покерусом.",
+  "pokerus.mark.pokerus": "Заражён покерусом",
+  "pokerus.mark.pokerus.title": "%1$s §7(заражён)§r",
+  "pokerus.mark.pokerus.desc": "Говорят, заражённые покемоны растут на удивление хорошо.",
+  "pokerus.mark.pokerus_cured": "Переболел покерусом",
+  "pokerus.mark.pokerus_cured.title": "%1$s §7(переболел)§r",
+  "pokerus.mark.pokerus_cured.desc": "Покемон всё ещё растёт лучше обычного, но больше не заразен и получил иммунитет."
+}

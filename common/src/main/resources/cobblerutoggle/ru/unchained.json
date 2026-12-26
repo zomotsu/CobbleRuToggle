@@ -1,0 +1,20 @@
+{
+  "unchained.notification.hidden.spawn": "Ваша охота выманила покемона со скрытой способностью: %1$s %2$s!",
+  "unchained.notification.hidden.fish": "На вашу удочку попался покемон со скрытой способностью: %1$s %2$s!",
+  "unchained.notification.hidden.egg": "Ваша забота пробудила скрытую способность покемона: %1$s %2$s!",
+  "unchained.notification.hidden.resurrection": "Ваше мастерство пробудило скрытую способность ожившего покемона: %1$s %2$s!",
+  "unchained.notification.hidden.capture": "Ваша связь с пойманным покемоном раскрыла его скрытую способность: %1$s %2$s!",
+  "unchained.notification.hidden.snack": "Ваше угощение привлекло покемона со скрытой способностью: %1$s %2$s!",
+  "unchained.notification.iv.spawn": "Ваша охота выманила покемона с идеальными ИО: %1$s %2$s!",
+  "unchained.notification.iv.fish": "На вашу удочку попался покемон с идеальными ИО: %1$s %2$s!",
+  "unchained.notification.iv.egg": "Ваша забота пробудила идеальные ИО покемона: %1$s %2$s!",
+  "unchained.notification.iv.resurrection": "Ваше мастерство пробудило идеальные ИО ожившего покемона: %1$s %2$s!",
+  "unchained.notification.iv.capture": "Ваша связь с пойманным покемоном раскрыла идеальные ИО: %1$s %2$s!",
+  "unchained.notification.iv.snack": "Ваше угощение привлекло покемона с идеальными ИО: %1$s %2$s!",
+  "unchained.notification.shiny.spawn": "Ваша охота выманила шайни: %1$s %2$s!",
+  "unchained.notification.shiny.fish": "На вашу удочку попался шайни: %1$s %2$s!",
+  "unchained.notification.shiny.egg": "Благодаря вашей заботе вылупился шайни: %1$s %2$s!",
+  "unchained.notification.shiny.resurrection": "Ваше мастерство оживило шайни: %1$s %2$s!",
+  "unchained.notification.shiny.capture": "Ваша связь с пойманным покемоном раскрыла его шайни-форму: %1$s %2$s!",
+  "unchained.notification.shiny.snack": "Ваше угощение привлекло шайни: %1$s %2$s!"
+}

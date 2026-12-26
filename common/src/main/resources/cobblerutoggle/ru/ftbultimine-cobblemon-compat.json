@@ -1,0 +1,18 @@
+{
+  "key.ftbultimine-cobblemon-compat.toggle_apricorn": "Строгий режим для априкорнов",
+  "key.ftbultimine-cobblemon-compat.toggle_berry": "Строгий режим для ягод",
+  "key.categories.ftbultimine-cobblemon-compat": "FTB Ultimine Cobblemon",
+  "message.ftbultimine-cobblemon-compat.strict": "%s: строгий режим включён",
+  "message.ftbultimine-cobblemon-compat.relaxed": "%s: свободный режим включён",
+  "message.ftbultimine-cobblemon-compat.apricorn": "Априкорны",
+  "message.ftbultimine-cobblemon-compat.berry": "Ягоды",
+  "commands.ftbultimine-cobblemon-compat.apricorn.strict": "Сбор априкорнов: строгий режим (только одного цвета)",
+  "commands.ftbultimine-cobblemon-compat.apricorn.relaxed": "Сбор априкорнов: свободный режим (все цвета)",
+  "commands.ftbultimine-cobblemon-compat.berry.strict": "Сбор ягод: строгий режим (только одного вида)",
+  "commands.ftbultimine-cobblemon-compat.berry.relaxed": "Сбор ягод: свободный режим (все виды)",
+  "commands.ftbultimine-cobblemon-compat.status.header": "=== Состояние FTB Ultimine Cobblemon ===",
+  "commands.ftbultimine-cobblemon-compat.status.apricorn": "Априкорны: %s",
+  "commands.ftbultimine-cobblemon-compat.status.berry": "Ягоды: %s",
+  "commands.ftbultimine-cobblemon-compat.status.strict": "строгий",
+  "commands.ftbultimine-cobblemon-compat.status.relaxed": "свободный"
+}

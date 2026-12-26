@@ -1,0 +1,13 @@
+{
+  "tim_core.feedback.reserved": "%1$s уже занят: %2$s.",
+  "tim_core.bits.someone_else": "кто-то другой",
+  "tim_core.buckets.common": "Обычный",
+  "tim_core.buckets.uncommon": "Необычный",
+  "tim_core.buckets.rare": "Редкий",
+  "tim_core.buckets.ultra_rare": "Очень редкий",
+  "tim_core.buckets.boss": "Босс",
+  "tim_core.buckets.unknown": "Неизвестная редкость",
+  "tim_core.result.success": "Успех",
+  "tim_core.result.failure": "Неудача",
+  "tim_core.pc_and_party_full": "Ваш ПК и команда заполнены."
+}

@@ -1,0 +1,13 @@
+{
+ "cobblemon_ui_tweaks.move.accuracy": "Точность: %1$s",
+ "cobblemon_ui_tweaks.move.accuracy.cant_miss": "Точность: без промаха",
+ "cobblemon_ui_tweaks.move.base_power": "Базовая сила: %1$s",
+ "cobblemon_ui_tweaks.move.base_power.not_applicable": "Базовая сила: нет",
+ "cobblemon_ui_tweaks.move.effectiveness.immune": "Эффективность: не действует",
+ "cobblemon_ui_tweaks.move.effectiveness.neutral": "Эффективность: обычная",
+ "cobblemon_ui_tweaks.move.effectiveness.not_very_effective": "Эффективность: малая (%1$s)",
+ "cobblemon_ui_tweaks.move.effectiveness.super_effective": "Эффективность: высокая (%1$s)",
+ "cobblemon_ui_tweaks.portrait.pokemon.form": "Форма: %1$s",
+ "cobblemon_ui_tweaks.portrait.pokemon.trainer": "Тренер: %1$s",
+ "cobblemon_ui_tweaks.portrait.pokemon.trainer.not_applicable": "Тренер: нет"
+}

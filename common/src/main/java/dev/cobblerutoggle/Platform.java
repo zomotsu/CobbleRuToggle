@@ -9,6 +9,9 @@ public interface Platform {
     /** The {@code assets} folder of every installed mod file that has one, Minecraft included. */
     List<Path> modAssetDirectories();
 
+    /** The game's {@code config} folder. */
+    Path configDirectory();
+
     static Platform get() {
         return Holder.platform;
     }

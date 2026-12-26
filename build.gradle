@@ -11,7 +11,13 @@ subprojects {
         mavenCentral()
         maven { name = 'Fuzs (Forge Config API Port)'; url = 'https://raw.githubusercontent.com/Fuzss/modresources/main/maven/' }
         maven { name = 'ParchmentMC'; url = 'https://maven.parchmentmc.org' }
+        maven { name = 'Jared (JEI)'; url = 'https://maven.blamejared.com/'; content { includeGroup 'mezz.jei' } }
         maven { name = 'TerraformersMC (Mod Menu)'; url = 'https://maven.terraformersmc.com/releases/' }
+    }
+
+    // Only to compile the optional JEI search mixin against; the one class used has no Minecraft types in it.
+    dependencies {
+        compileOnly("mezz.jei:jei-1.21.1-common-api:${jei_version}") { transitive = false }
     }
 
     tasks.withType(JavaCompile).configureEach {

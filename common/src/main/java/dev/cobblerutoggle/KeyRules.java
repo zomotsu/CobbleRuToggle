@@ -13,6 +13,8 @@ public final class KeyRules {
     private static final Pattern SPECIES = Pattern.compile("^cobblemon\\.species\\.([^.]+)\\.name$");
     private static final Pattern MOVE = Pattern.compile("^cobblemon\\.move\\.([^.]+)$");
     private static final Pattern ABILITY = Pattern.compile("^cobblemon\\.ability\\.([^.]+)$");
+    /** Natures and the mints named after them. */
+    private static final Pattern NATURE = Pattern.compile("^(cobblemon\\.nature\\.[a-z_]+|item\\.cobblemon\\.[a-z]+_mint)$");
     private static final Pattern ITEM = Pattern.compile("^item\\.(cobblemon|mega_showdown|zamega)\\.([^.]+)$");
 
     /** Ids under {@code cobblemon.move.*} that are UI labels, not moves ({@code cobblemon.move.category.physical}). */
@@ -54,6 +56,11 @@ public final class KeyRules {
     private KeyRules() {
     }
 
+    /** Names a search may look for: the switchable ones and those of all items and blocks. */
+    static boolean isSearchable(String key) {
+        return key.startsWith("item.") || key.startsWith("block.") || categoryOf(key) != null;
+    }
+
     /** Category of a translation key if it is a switchable name, otherwise {@code null}. */
     public static Category categoryOf(String key) {
         if (key == null) {
@@ -68,6 +75,9 @@ public final class KeyRules {
         }
         if (ABILITY.matcher(key).matches()) {
             return Category.ABILITIES;
+        }
+        if (NATURE.matcher(key).matches()) {
+            return Category.NATURES;
         }
         m = ITEM.matcher(key);
         if (m.matches() && isBattleItem(m.group(1), m.group(2))) {

@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.cobblerutoggle.mixin.cobblemon",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BattleButtonsMixin",
+    "BattlePlatesMixin",
+    "NicknameFieldMixin",
+    "PartyOverlayMixin",
+    "PokemonScreensMixin",
+    "SearchMixin",
+    "SummaryWidgetsMixin"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "ability.livelierpokemon.baddreams": "Вы просыпаетесь от жуткого кошмара...",
+  "ability.livelierpokemon.ballfetch": "%s приносит вам %s!",
+  "death.attack.bad_dreams": "%1$s: замучен кошмарами",
+  "death.attack.sandstorm": "%1$s: погребён песчаной бурей",
+  "effect.livelierpokemon.paralysis": "Паралич",
+  "effect.livelierpokemon.electric_terrain_effect": "Электрическое поле",
+  "effect.livelierpokemon.grassy_terrain_effect": "Травяное поле",
+  "effect.livelierpokemon.misty_terrain_effect": "Туманное поле",
+  "effect.livelierpokemon.psychic_terrain_effect": "Психическое поле",
+  "text.autoconfig.livelierpokemon-client.title": "Настройки LivelierPokemon (клиент)",
+  "text.autoconfig.livelierpokemon-client.category.weather": "Погода",
+  "text.autoconfig.livelierpokemon-client.option.SHOW_RAIN": "Показывать дождь",
+  "text.autoconfig.livelierpokemon-client.option.SHOW_SANDSTORM": "Показывать песчаную бурю",
+  "text.autoconfig.livelierpokemon-client.option.SHOW_SNOW": "Показывать снег",
+  "text.autoconfig.livelierpokemon-client.option.SHOW_SUN": "Показывать солнце"
+}

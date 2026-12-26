@@ -11,10 +11,16 @@ logoFile="logo.png"
 displayURL="https://github.com/zomotsu/CobbleRuToggle"
 authors="Zomotsu"
 description='''
-Client-side mod for Russian-speaking players that provides toggleable Russian translations for Cobblemon and 16 addons.
-Allows independently switching Pokemon, move, ability, and battle item names between Russian and English while keeping UI, tooltips, and descriptions in Russian.
-Inactive when the game language is set to English.
+Client-side mod that shows Pokemon, move, ability, nature, and battle item names in your game language, in English, or in both at once, while the UI, tooltips, and descriptions stay in your language.
+Adds Russian translations for Cobblemon and 56 addons, a key that switches all names, search in both languages, and your own name dictionary.
+Has nothing to do when the game language is English.
 '''
+
+[[mixins]]
+config="cobblerutoggle.cobblemon.mixins.json"
+
+[[mixins]]
+config="cobblerutoggle.search.mixins.json"
 
 [[dependencies.${mod_id}]]
 modId="neoforge"

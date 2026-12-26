@@ -17,9 +17,11 @@ neoForge {
         mappingsVersion = project.parchment_mappings_version
         minecraftVersion = project.parchment_minecraft_version
     }
+
+    addModdingDependenciesTo(sourceSets.test)
 }
 
-// Unit tests of the pure key rules: no game on the test classpath.
+// Unit tests of the pure rules: the game classes are only there to compile against, no game is started.
 dependencies {
     testImplementation platform("org.junit:junit-bom:5.11.4")
     testImplementation "org.junit.jupiter:junit-jupiter"

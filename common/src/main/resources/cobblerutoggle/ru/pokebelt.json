@@ -1,0 +1,21 @@
+{
+  "item.pokebelt.pokebelt": "Пояс тренера",
+  "item.pokebelt.shiny_charm": "Сияющий амулет",
+  "advancement.pokebelt.root.title": "Вместительная вещь",
+  "advancement.pokebelt.root.desc": "Получите пояс тренера.",
+  "advancement.pokebelt.style_icon.title": "Икона стиля",
+  "advancement.pokebelt.style_icon.desc": "Покрасьте пояс тренера и покажите свой стиль.",
+  "advancement.pokebelt.jack_of_all_trades.title": "Мастер на все руки",
+  "advancement.pokebelt.jack_of_all_trades.desc": "Создайте улучшение для пояса.",
+  "advancement.pokebelt.bigger_is_better.title": "Больше — лучше",
+  "advancement.pokebelt.bigger_is_better.desc": "Создайте грейт- или ультрапояс тренера.",
+  "advancement.pokebelt.cashback.title": "Кешбэк",
+  "advancement.pokebelt.cashback.desc": "Внесите в Покедекс 200 покемонов.",
+  "advancement.pokebelt.u_nown_them.title": "Знакомые буквы",
+  "advancement.pokebelt.u_nown_them.desc": "Поймайте все формы Ауноуна.",
+  "advancement.pokebelt.shine_shine_shine.title": "Отголоски творения",
+  "advancement.pokebelt.shine_shine_shine.desc": "Какие тайны Он хранит?",
+  "item.pokebelt.guide": "Руководство по поясу тренера",
+  "text.lavender.index": "Содержание",
+  "text.lavender.index_category.title": "Содержание"
+}
