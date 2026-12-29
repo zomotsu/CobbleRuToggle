@@ -83,4 +83,30 @@ class NameMergerTest {
         assertFalse(NamePair.isSpeciesName("Чар", "Чаризард (Charizard)"));
         assertFalse(NamePair.isSpeciesName("Мой дракон", "Чаризард"));
     }
+
+    @Test
+    void englishGameWithJapaneseNames() {
+        Map<String, String> english = Map.of(MON, "Charizard", MOVE, "Tackle");
+        Map<String, String> japanese = Map.of(MON, "リザードン");
+        assertEquals(Map.of(), NameMerger.merge(Map.of(), english, japanese, Map.of(), NameState.uniform(Lang.NATIVE)));
+        // Tackle has no Japanese name here and stays as it is.
+        assertEquals(Map.of(MON, "リザードン"), NameMerger.merge(Map.of(), english, japanese, Map.of(), NameState.uniform(Lang.EN)));
+        Map<String, String> both = NameMerger.merge(Map.of(), english, japanese, Map.of(), NameState.uniform(Lang.BOTH));
+        assertEquals(Map.of(MON, "Charizard (リザードン)"), both);
+        assertEquals(new NamePair("Charizard", "リザードン"), NamePair.parse(both.get(MON)));
+    }
+
+    @Test
+    void secondLanguageIsNeverTheOneOfTheGame() {
+        assertEquals("en_us", SecondLanguage.resolve("auto", "ru_ru"));
+        assertEquals("ja_jp", SecondLanguage.resolve("auto", "en_us"));
+        assertEquals("ja_jp", SecondLanguage.resolve("auto", "en_gb"));
+        assertEquals("fr_fr", SecondLanguage.resolve("fr_fr", "en_us"));
+        assertEquals("fr_fr", SecondLanguage.resolve("fr_fr", "ru_ru"));
+        assertEquals("en_us", SecondLanguage.resolve("fr_fr", "fr_fr"));
+        assertEquals("ja_jp", SecondLanguage.resolve("en_us", "en_us"));
+        assertEquals("ja_jp", SecondLanguage.resolve("en_us", "en_gb"));
+        assertEquals("en_us", SecondLanguage.resolve("ja_jp", "ja_jp"));
+        assertEquals("en_us", SecondLanguage.resolve("../secret", "de_de"));
+    }
 }

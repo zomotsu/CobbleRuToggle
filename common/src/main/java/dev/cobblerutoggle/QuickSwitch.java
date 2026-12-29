@@ -9,7 +9,7 @@ import org.lwjgl.glfw.GLFW;
 import java.util.Map;
 
 /**
- * The key that switches all names to English and back to the player's settings. The settings themselves are never
+ * The key that switches all names to the second language and back to the player's settings. The settings themselves are never
  * changed, so a mix chosen per category is not lost.
  */
 public final class QuickSwitch {
@@ -44,6 +44,6 @@ public final class QuickSwitch {
         chosen = NameState.next(chosen, ToggleConfig.all());
         TogglePackEvents.reloadLanguage();
         mc.player.displayClientMessage(Component.translatable("message." + CobbleRuToggle.MOD_ID + "."
-                + NameState.message(chosen, ToggleConfig.all())), true);
+                + NameState.message(chosen, ToggleConfig.all()), Lang.EN.getTranslatedName()), true);
     }
 }

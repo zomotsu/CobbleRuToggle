@@ -3,7 +3,7 @@ plugins {
 }
 
 base {
-    archivesName = "${mod_id}-fabric"
+    archivesName = "${file_name}-fabric"
 }
 
 def common = project(':common')

@@ -7,7 +7,7 @@ plugins {
 }
 
 base {
-    archivesName = "${mod_id}-common"
+    archivesName = "${file_name}-common"
 }
 
 neoForge {

@@ -18,6 +18,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -25,16 +26,17 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
  * Builds the language files of the virtual pack. For Russian that is our embedded translation, for other languages only
- * the names that are switched away from the game language: both come from the mods' own language files.
+ * the names that are switched away from the game language: those come from the mods' own language files.
  */
 public final class LangRepository {
     private static final Gson GSON = new GsonBuilder().disableHtmlEscaping().create();
-    private static final String ENGLISH = "en_us";
+    static final String ENGLISH = "en_us";
     /** The only language this mod has its own translation for. */
     private static final String RUSSIAN = "ru_ru";
 
@@ -47,6 +49,8 @@ public final class LangRepository {
 
     /** language -> translation key -> name, for searching. */
     private static final Map<String, Map<String, String>> SEARCH = new ConcurrentHashMap<>();
+    /** translation key -> language -> name. */
+    private static final Map<String, Map<String, String>> LANGUAGES = new HashMap<>();
     /** Mods whose texts mention these are Cobblemon and its addons. */
     private static final Pattern ABOUT_COBBLEMON = Pattern.compile("(?iu)cobblemon|pok[eé]mon");
     private static final Pattern FORMATTING = Pattern.compile("§.|%(\\d+\\$)?[\\d.]*[a-z%]|<[^>]*>");
@@ -59,14 +63,14 @@ public final class LangRepository {
     private LangRepository() {
     }
 
-    /** Whether names can be switched in this game language: any but the English ones. */
+    /** Whether the game language is known already. */
     public static boolean supports(String language) {
-        return language != null && !language.startsWith("en_");
+        return language != null;
     }
 
     /** What the pack should contain now. */
     public static NameState currentState(String language) {
-        return new NameState(QuickSwitch.current(), ToggleConfig.searchBoth(), PlayerDictionary.stamp(language));
+        return new NameState(QuickSwitch.current(), SecondLanguage.of(language), ToggleConfig.searchBoth(), PlayerDictionary.stamp(language));
     }
 
     /** Every namespace the pack may ever have a file for: known up front, because the game asks only once per reload. */
@@ -87,15 +91,16 @@ public final class LangRepository {
         Map<String, Map<String, String>> base = RUSSIAN.equals(language) ? loadEmbedded() : Map.of();
         boolean switched = state.names().values().stream().anyMatch(l -> l != Lang.NATIVE);
         boolean both = state.names().containsValue(Lang.BOTH);
-        Map<String, Map<String, String>> english = switched ? names(ENGLISH) : Map.of();
+        Map<String, Map<String, String>> second = switched ? names(state.second()) : Map.of();
         Map<String, Map<String, String>> own = both ? names(language) : Map.of();
+        Map<String, Map<String, String>> fallback = both ? names(ENGLISH) : Map.of();
         Map<String, String> dictionary = PlayerDictionary.read(language);
 
         Map<String, byte[]> result = new LinkedHashMap<>();
         for (String ns : namespaces()) {
             // The dictionary goes into every namespace: the game reads them one after another and the last one wins.
-            Map<String, String> out = NameMerger.merge(base.getOrDefault(ns, Map.of()), own.getOrDefault(ns, Map.of()),
-                    english.getOrDefault(ns, Map.of()), dictionary, state.names());
+            Map<String, String> out = NameMerger.merge(base.getOrDefault(ns, Map.of()), layered(fallback.get(ns), own.get(ns)),
+                    second.getOrDefault(ns, Map.of()), dictionary, state.names());
             if (!out.isEmpty()) {
                 result.put(ns, GSON.toJson(out).getBytes(StandardCharsets.UTF_8));
             }
@@ -103,25 +108,30 @@ public final class LangRepository {
         lastLanguage = language;
         lastState = state;
         lastResult = result;
-        CobbleRuToggle.LOGGER.info("Built virtual language pack: {}, {} namespaces, names {}, {} dictionary entries",
-                language, result.size(), state.names(), dictionary.size());
+        CobbleRuToggle.LOGGER.info("Built virtual language pack: {}, {} namespaces, names {}, second {}, {} dictionary entries",
+                language, result.size(), state.names(), state.second(), dictionary.size());
         return result;
     }
 
-    /** The name in English and in the game language, whichever of them is shown now; empty if the key is not a name. */
+    private static Map<String, String> layered(Map<String, String> below, Map<String, String> above) {
+        if (below == null || above == null) {
+            return above != null ? above : below != null ? below : Map.of();
+        }
+        Map<String, String> all = new HashMap<>(below);
+        all.putAll(above);
+        return all;
+    }
+
+    /** The name in English, in the second and in the game language, whichever is shown now; empty if the key is not a name. */
     static List<String> names(String language, String key) {
         List<String> found = new ArrayList<>();
-        for (String code : List.of(ENGLISH, language)) {
+        for (String code : new LinkedHashSet<>(List.of(ENGLISH, SecondLanguage.of(language), language))) {
             String name = name(code, key);
             if (name != null) {
                 found.add(name);
             }
         }
         return found;
-    }
-
-    static String englishName(String key) {
-        return name(ENGLISH, key);
     }
 
     /** The name in one language, whatever is shown now; null if the key is not a name or has none in this language. */
@@ -145,6 +155,36 @@ public final class LangRepository {
             }
             SEARCH.put(language, known);
         }
+        return known;
+    }
+
+    /** Languages with their own Pokemon names, each with the given one of them: looks into every language file of Cobblemon once. */
+    static synchronized Map<String, String> languagesWith(String key) {
+        Map<String, String> known = LANGUAGES.get(key);
+        if (known != null) {
+            return known;
+        }
+        Pattern line = Pattern.compile('"' + Pattern.quote(key) + "\"\\s*:\\s*\"([^\"\\\\]+)\"");
+        known = new TreeMap<>();
+        for (Path folder : langFolders().getOrDefault("cobblemon", List.of())) {
+            try (Stream<Path> files = Files.list(folder)) {
+                for (Path file : (Iterable<Path>) files::iterator) {
+                    String name = file.getFileName().toString();
+                    // No full parsing: these are thirty large files, and one line of each is enough.
+                    Matcher found = name.endsWith(".json") ? line.matcher(Files.readString(file)) : null;
+                    if (found != null && found.find()) {
+                        known.put(name.substring(0, name.length() - 5), found.group(1));
+                    }
+                }
+            } catch (IOException e) {
+                CobbleRuToggle.LOGGER.warn("Cannot list {}: {}", folder, e.toString());
+            }
+        }
+        String russian = loadEmbedded().getOrDefault("cobblemon", Map.of()).get(key);
+        if (russian != null) {
+            known.put(RUSSIAN, russian);
+        }
+        LANGUAGES.put(key, known);
         return known;
     }
 
@@ -259,6 +299,13 @@ public final class LangRepository {
                     }
                 }
             });
+            if (RUSSIAN.equals(code)) {
+                loadEmbedded().forEach((ns, texts) -> texts.forEach((key, text) -> {
+                    if (KeyRules.categoryOf(key) != null) {
+                        map.computeIfAbsent(ns, k -> new LinkedHashMap<>()).put(key, text);
+                    }
+                }));
+            }
             return map;
         });
     }

@@ -3,7 +3,7 @@
   "id": "${mod_id}",
   "version": "${mod_version}",
   "name": "${mod_name}",
-  "description": "Client-side mod that shows Pokemon, move, ability, nature, and battle item names in your game language, in English, or in both at once, while the UI, tooltips, and descriptions stay in your language. Adds Russian translations for Cobblemon and 56 addons, a key that switches all names, search in both languages, and your own name dictionary. Has nothing to do when the game language is English.",
+  "description": "Client-side mod that shows Pokemon, move, ability, nature, and battle item names in the language of the game, in a second language of your choice, or in both at once. Play in English with Japanese, French or German names, or in your own language with English ones. Search by any of the names, switch them all with one key, or write your own. Also includes a Russian translation of Cobblemon and 56 addons.",
   "authors": ["${mod_authors}"],
   "contact": {
     "homepage": "https://github.com/zomotsu/CobbleRuToggle",

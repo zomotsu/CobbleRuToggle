@@ -1,6 +1,6 @@
 # Credits & Translation Notice
 
-All Russian (`ru_ru`) translations bundled in **CobbleRuToggle** are **original translations by Zomotsu**. Some of them were first published by Zomotsu in the resource pack "Русский перевод модов Just POKEMON"; CobbleRuToggle includes that work by the same author. They are **not** copied from, derived from, or redistributed from any third-party translation mods or resource packs, nor from the official Russian files of the translated mods.
+All Russian (`ru_ru`) translations bundled in **Cobblemon Dual Names** (called CobbleRuToggle before 3.0.0) are **original translations by Zomotsu**. Some of them were first published by Zomotsu in the resource pack "Русский перевод модов Just POKEMON"; this mod includes that work by the same author. They are **not** copied from, derived from, or redistributed from any third-party translation mods or resource packs, nor from the official Russian files of the translated mods.
 
 All referenced mods, trademarks, and original English localization keys belong to their respective authors.
 

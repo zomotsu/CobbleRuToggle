@@ -5,11 +5,13 @@ import net.minecraft.client.Minecraft;
 import org.slf4j.Logger;
 
 /**
- * Client-only mod: shows Cobblemon names in the game language, in English or in both, per category. The loader entry points
+ * Client-only mod: shows Cobblemon names in the game language, in a second one or in both, per category. The loader entry points
  * (CobbleRuToggleNeoForge, CobbleRuToggleFabric) connect this shared code to the game.
  */
 public final class CobbleRuToggle {
     public static final String MOD_ID = "cobblerutoggle";
+    /** What players see. The id and the names of the classes are from before 3.0.0 and stay: settings and packs depend on them. */
+    public static final String NAME = "Cobblemon Dual Names";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     private static int ticks;

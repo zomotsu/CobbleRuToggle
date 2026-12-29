@@ -10,16 +10,16 @@ import java.util.Map;
 /** The player's own translations: {@code config/cobblerutoggle/<language>.json}, the same format as any language file. */
 public final class PlayerDictionary {
     private static final String README = """
-            CobbleRuToggle: your own dictionary / свой словарь
+            Cobblemon Dual Names: your own dictionary / свой словарь
 
             EN: Create a file named after your game language (es_es.json, de_de.json, ru_ru.json...) in this folder.
             Any text of the game or of any mod can be replaced. Save the file: the game picks it up by itself.
-            Controls > CobbleRuToggle > "Save untranslated texts" writes everything of Cobblemon and its addons that has
+            Controls > Cobblemon Dual Names > "Save untranslated texts" writes everything of Cobblemon and its addons that has
             no translation yet to untranslated_<language>.json: copy lines from there and translate them.
 
             RU: Создайте в этой папке файл с именем языка игры (например, ru_ru.json).
             Можно заменить любой текст игры или любого мода. Сохраните файл: игра подхватит его сама.
-            Управление > CobbleRuToggle > «Сохранить непереведённое» записывает всё, что в Cobblemon и его аддонах ещё
+            Управление > Cobblemon Dual Names > «Сохранить непереведённое» записывает всё, что в Cobblemon и его аддонах ещё
             без перевода, в untranslated_ru_ru.json: скопируйте оттуда строки и переведите.
 
             {

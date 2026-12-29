@@ -3,7 +3,7 @@ plugins {
 }
 
 base {
-    archivesName = "${mod_id}-neoforge"
+    archivesName = "${file_name}-neoforge"
 }
 
 def common = project(':common')

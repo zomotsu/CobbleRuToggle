@@ -30,7 +30,7 @@ public final class UntranslatedList {
             pressed = true;
         }
         String language = TogglePackEvents.selectedLanguage();
-        if (!pressed || mc.player == null || !LangRepository.supports(language)) {
+        if (!pressed || mc.player == null || language == null || SecondLanguage.isEnglish(language)) {
             return;
         }
         // Reads the files of every mod: not on the game's own thread.

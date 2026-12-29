@@ -7,13 +7,14 @@ import java.util.Map;
  * Everything the contents of the virtual pack depend on.
  *
  * @param names           language of each category's names
+ * @param second          code of the second language
  * @param search          whether searches know both names of an item: their indexes are rebuilt with the resources
  * @param dictionaryStamp changes when the player's dictionary file does, 0 without a file
  */
-public record NameState(Map<Category, Lang> names, boolean search, long dictionaryStamp) {
+public record NameState(Map<Category, Lang> names, String second, boolean search, long dictionaryStamp) {
     /**
-     * What the quick switch key chooses after {@code now} (null: the settings apply): English and back. When the
-     * settings are English already, the game language and back. Never both at once: that is only in the settings.
+     * What the quick switch key chooses after {@code now} (null: the settings apply): the second language and back. When the
+     * settings are that already, the game language and back. Never both at once: that is only in the settings.
      */
     static Lang next(Lang now, Map<Category, Lang> settings) {
         if (now != null) {

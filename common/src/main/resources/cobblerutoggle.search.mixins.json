@@ -4,6 +4,7 @@
   "package": "dev.cobblerutoggle.mixin.search",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "FontManagerMixin",
     "JeiListElementInfoMixin",
     "SessionSearchTreesMixin"
   ]

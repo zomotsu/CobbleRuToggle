@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
-/** What searches compare the typed text with: the name in both languages, whichever of them is shown. */
+/** What searches compare the typed text with: the name in every known language, whichever of them is shown. */
 public final class SearchText {
     private static final Pattern LATIN_ACCENTS = Pattern.compile("(?<=\\p{IsLatin})\\p{M}+");
 

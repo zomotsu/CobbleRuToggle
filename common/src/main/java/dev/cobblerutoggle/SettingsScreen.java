@@ -1,5 +1,6 @@
 package dev.cobblerutoggle;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -26,16 +27,18 @@ import java.util.function.Supplier;
 /** The mod's settings: every row shows by an example what the names will look like. */
 public final class SettingsScreen extends Screen {
     private static final String KEYS = CobbleRuToggle.MOD_ID + ".configuration.";
-    private static final int ROW_WIDTH = 310;
-    private static final int BUTTON_WIDTH = 100;
+    private static final int ROW_WIDTH = 350;
+    private static final int BUTTON_WIDTH = 114;
     private static final String CHARIZARD = "cobblemon.species.charizard.name";
 
     private final Screen parent;
     private HeaderAndFooterLayout layout;
-    /** The names shown in the examples; English in an English game. */
+    /** The language of the game. */
     private final String language;
     private Rows rows;
+    private NameCard card;
     private double scroll;
+    private boolean openingPage;
 
     public SettingsScreen(Screen parent) {
         super(Component.translatable(KEYS + "title"));
@@ -54,6 +57,16 @@ public final class SettingsScreen extends Screen {
         footer.addChild(Button.builder(Component.translatable("controls.reset"), b -> resetAll()).width(150).build());
         footer.addChild(Button.builder(CommonComponents.GUI_DONE, b -> onClose()).width(150).build());
         layout.visitWidgets(this::addRenderableWidget);
+        if (card == null) {
+            card = new NameCard(this::example, List.of(
+                    new NameCard.Line(Category.POKEMON, icon("cobblemon:poke_ball"), Component.empty()),
+                    new NameCard.Line(Category.MOVES, icon("minecraft:fire_charge"), text("card.move")),
+                    new NameCard.Line(Category.ABILITIES, icon("cobblemon:ability_capsule"), text("card.ability")),
+                    new NameCard.Line(Category.ITEMS, icon("cobblemon:leftovers"), text("card.item")),
+                    new NameCard.Line(Category.NATURES, icon("cobblemon:adamant_mint"), text("card.nature"))),
+                    text("card"), text("card.hint"));
+        }
+        addRenderableWidget(card);
         repositionElements();
         rows.setScrollAmount(scroll);
     }
@@ -62,6 +75,14 @@ public final class SettingsScreen extends Screen {
     protected void repositionElements() {
         layout.arrangeElements();
         rows.updateSize(width, layout);
+        // The card of names on the left, where no tooltip opens over it; a very small window has no room for it.
+        int room = Math.clamp(width - ROW_WIDTH - 36, 150, 240);
+        card.visible = width - room - 12 >= 290;
+        if (card.visible) {
+            card.setRectangle(room, layout.getContentHeight() - 12, 8, layout.getHeaderHeight() + 6);
+            rows.updateSizeAndPosition(width - room - 12, layout.getContentHeight(), layout.getHeaderHeight());
+            rows.setX(room + 12);
+        }
     }
 
     @Override
@@ -71,11 +92,24 @@ public final class SettingsScreen extends Screen {
 
     @Override
     public void removed() {
-        ToggleConfig.SPEC.save();
+        if (!openingPage) {
+            ToggleConfig.SPEC.save();
+        }
+        openingPage = false;
+    }
+
+    /**
+     * Opens a page of the settings. Nothing is saved yet: the config is read again a moment after its file changes, and
+     * that would undo a choice made on the page meanwhile.
+     */
+    private void open(Screen page) {
+        openingPage = true;
+        minecraft.setScreen(page);
     }
 
     private void resetAll() {
         setAll(Lang.NATIVE);
+        ToggleConfig.setSecond(SecondLanguage.AUTO);
         ToggleConfig.setSearchBoth(true);
         rebuild();
     }
@@ -86,7 +120,8 @@ public final class SettingsScreen extends Screen {
         }
     }
 
-    private void rebuild() {
+    /** Every button and example anew. */
+    void rebuild() {
         scroll = rows.getScrollAmount();
         rebuildWidgets();
     }
@@ -97,16 +132,15 @@ public final class SettingsScreen extends Screen {
 
     /** The name as it will look with this choice. */
     private String example(String key, Lang lang) {
-        String english = LangRepository.englishName(key);
         String own = LangRepository.name(language, key);
-        if (english == null) {
+        if (own == null) {
+            own = LangRepository.name(LangRepository.ENGLISH, key);
+        }
+        if (own == null) {
             return "";
         }
-        return switch (lang) {
-            case EN -> english;
-            case BOTH -> NameMerger.both(own, english);
-            case NATIVE -> own == null ? english : own;
-        };
+        String second = LangRepository.name(SecondLanguage.of(language), key);
+        return second == null || lang == Lang.NATIVE ? own : lang == Lang.EN ? second : NameMerger.both(own, second);
     }
 
     private static ItemStack icon(String id) {
@@ -118,6 +152,10 @@ public final class SettingsScreen extends Screen {
             super(SettingsScreen.this.minecraft, SettingsScreen.this.width, layout.getContentHeight(), layout.getHeaderHeight(), 28);
             centerListVertically = false;
             addEntry(new Row(text("section.names")));
+            addEntry(new Row(icon("minecraft:oak_sign"), text("second"), () -> text("second.hint", example(CHARIZARD, Lang.EN)), text("second.tooltip"),
+                    Button.builder(Lang.EN.getTranslatedName(), b -> {
+                        open(new SecondLanguageScreen(SettingsScreen.this, language));
+                    }).size(BUTTON_WIDTH, 20).build()));
             addEntry(new Row(icon("minecraft:name_tag"), text("all"), () -> text("all.hint"), text("all.tooltip"), all(Lang.NATIVE), all(Lang.EN)));
             names(Category.POKEMON, "pokemon", "cobblemon:poke_ball", CHARIZARD);
             names(Category.MOVES, "moves", "minecraft:fire_charge", "cobblemon.move.flamethrower");
@@ -131,8 +169,8 @@ public final class SettingsScreen extends Screen {
                     CycleButton.onOffBuilder(ToggleConfig.searchBoth()).displayOnlyValue()
                             .create(0, 0, BUTTON_WIDTH, 20, text("search"), (b, on) -> ToggleConfig.setSearchBoth(on))));
             addEntry(new Row(icon("minecraft:compass"), Component.translatable("key." + CobbleRuToggle.MOD_ID + ".switch"),
-                    () -> text("key.hint", QuickSwitch.KEY.getTranslatedKeyMessage()), text("key.tooltip"),
-                    Button.builder(text("key.change"), b -> minecraft.setScreen(new KeyBindsScreen(SettingsScreen.this, minecraft.options)))
+                    () -> text("key.hint", QuickSwitch.KEY.getTranslatedKeyMessage(), Lang.EN.getTranslatedName()), text("key.tooltip"),
+                    Button.builder(text("key.change"), b -> open(new KeyBindsScreen(SettingsScreen.this, minecraft.options)))
                             .size(BUTTON_WIDTH, 20).build()));
             addEntry(new Row(icon("minecraft:writable_book"), text("dictionary"),
                     () -> Component.literal(language + ".json"), text("dictionary.tooltip"),
@@ -146,7 +184,7 @@ public final class SettingsScreen extends Screen {
             return Button.builder(lang.getTranslatedName(), b -> {
                 setAll(lang);
                 rebuild();
-            }).size((BUTTON_WIDTH * 3 / 2 - 4) / 2, 20).build();
+            }).size(Math.max((BUTTON_WIDTH * 3 / 2 - 4) / 2, font.width(lang.getTranslatedName()) + 10), 20).build();
         }
 
         private void names(Category category, String name, String icon, String exampleKey) {
@@ -157,7 +195,7 @@ public final class SettingsScreen extends Screen {
 
         @Override
         public int getRowWidth() {
-            return Math.min(ROW_WIDTH, SettingsScreen.this.width - 24);
+            return Math.min(ROW_WIDTH, width - 24);
         }
 
         @Override
@@ -172,6 +210,8 @@ public final class SettingsScreen extends Screen {
         private final Component label;
         private final Supplier<Component> hint;
         private final List<AbstractWidget> buttons;
+        private final Component about;
+        private final Tooltip tooltip;
 
         Row(Component heading) {
             this(ItemStack.EMPTY, heading, () -> Component.empty(), null);
@@ -182,28 +222,34 @@ public final class SettingsScreen extends Screen {
             this.label = label;
             this.hint = hint;
             this.buttons = List.of(buttons);
-            for (AbstractWidget button : buttons) {
-                button.setTooltip(Tooltip.create(tooltip));
-            }
+            this.about = tooltip == null ? null : Component.empty().append(label.copy().withStyle(ChatFormatting.BOLD)).append("\n").append(tooltip);
+            this.tooltip = tooltip == null ? null : Tooltip.create(tooltip);
         }
 
         @Override
         public void render(GuiGraphics g, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovering, float partialTick) {
             if (buttons.isEmpty()) {
                 int y = top + height - 11;
-                g.drawString(font, label, left, y, 0xFFFFD966);
+                g.drawString(font, label, left, y, NameCard.ACCENT);
                 g.fill(left + font.width(label) + 6, y + 4, left + width - 4, y + 5, 0x50FFFFFF);
                 return;
             }
-            if (hovering) {
+            if (hovering || isFocused() && !minecraft.getLastInputType().isMouse()) {
+                card.tell(about);
                 g.fill(left - 2, top - 1, left + width - 2, top + height + 1, 0x20FFFFFF);
             }
             int x = left + width - 6;
             for (int i = buttons.size() - 1; i >= 0; i--) {
                 AbstractWidget button = buttons.get(i);
+                button.setTooltip(card.visible && card.fits() ? null : tooltip);
                 x -= button.getWidth();
                 button.setPosition(x, top + (height - 20) / 2);
-                button.render(g, mouseX, mouseY, partialTick);
+                if (buttons.size() > 1) {
+                    // These two do something at once; no other page opens.
+                    button.render(g, mouseX, mouseY, partialTick);
+                } else {
+                    RowControls.render(g, button, NameCard.ACCENT, mouseX, mouseY, partialTick);
+                }
                 x -= 4;
             }
             g.renderItem(icon, left + 2, top + (height - 16) / 2);

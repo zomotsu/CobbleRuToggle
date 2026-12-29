@@ -28,7 +28,7 @@ public final class TogglePackEvents {
 
     /** The virtual pack, for the client resource packs; null if it cannot be created. */
     public static Pack createPack() {
-        PackLocationInfo info = new PackLocationInfo(PACK_ID, Component.literal("CobbleRuToggle"), PackSource.BUILT_IN, Optional.empty());
+        PackLocationInfo info = new PackLocationInfo(PACK_ID, Component.literal(CobbleRuToggle.NAME), PackSource.BUILT_IN, Optional.empty());
         Pack.ResourcesSupplier supplier = new Pack.ResourcesSupplier() {
             @Override
             public PackResources openPrimary(PackLocationInfo location) {
@@ -52,7 +52,8 @@ public final class TogglePackEvents {
 
     /** Files of the pack for a language, by the current settings. The game reads them while it loads the language. */
     static Map<String, byte[]> contents(String language) {
-        if (!LangRepository.supports(language)) {
+        // The game reads English under every other language: those texts are only its fallback and stay as they are.
+        if (LangRepository.ENGLISH.equals(language) && !language.equals(selectedLanguage())) {
             return Map.of();
         }
         NameState state = LangRepository.currentState(language);
@@ -69,12 +70,11 @@ public final class TogglePackEvents {
     /**
      * Reloads resources (same as F3+T) once the settings differ from what the pack was built with. Runs on the client
      * thread. Never while the settings are open (each click there changes the config at once, so switching
-     * back and forth must not cost a reload), never during a reload, and not in English: nothing to switch there, and
-     * choosing another language later reloads the resources anyway.
+     * back and forth must not cost a reload) and never during a reload.
      */
     public static void reloadIfChanged() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.screen instanceof SettingsScreen) {
+        if (mc.screen instanceof SettingsScreen || mc.screen instanceof SecondLanguageScreen) {
             QuickSwitch.reset();
             return;
         }
@@ -86,7 +86,7 @@ public final class TogglePackEvents {
         NameState wanted = LangRepository.currentState(language);
         if (!built.equals(wanted)) {
             applied = wanted;
-            CobbleRuToggle.LOGGER.info("Name languages changed ({}), reloading resources", wanted.names());
+            CobbleRuToggle.LOGGER.info("Name languages changed ({}, second {}), reloading resources", wanted.names(), wanted.second());
             mc.reloadResourcePacks();
         }
     }

@@ -12,14 +12,14 @@ public final class NameMerger {
      * Contents of one language file.
      *
      * @param base       translation bundled with this mod (empty for languages it has none for)
-     * @param own        switchable names from the installed mods in the game language
-     * @param english    switchable names from the installed mods in English
+     * @param own        switchable names from the installed mods in the game language, or English where it has none
+     * @param second     switchable names from the installed mods in the second language
      * @param dictionary the player's own translations: always win, over every setting
      */
-    public static Map<String, String> merge(Map<String, String> base, Map<String, String> own, Map<String, String> english,
+    public static Map<String, String> merge(Map<String, String> base, Map<String, String> own, Map<String, String> second,
                                             Map<String, String> dictionary, Map<Category, Lang> names) {
         Map<String, String> out = new LinkedHashMap<>(base);
-        for (Map.Entry<String, String> e : english.entrySet()) {
+        for (Map.Entry<String, String> e : second.entrySet()) {
             Category category = KeyRules.categoryOf(e.getKey());
             Lang lang = category == null ? Lang.NATIVE : names.getOrDefault(category, Lang.NATIVE);
             if (lang == Lang.EN) {
@@ -29,16 +29,16 @@ public final class NameMerger {
                 out.put(e.getKey(), both(translated, e.getValue()));
             }
         }
-        // A bundled name whose mod has no English one has nothing to be switched to and stays as it is.
+        // A name the second language does not have stays as it is.
         out.putAll(dictionary);
         return out;
     }
 
-    /** {@code Чаризард (Charizard)}; just the English name when there is no translation or it is the same. */
-    static String both(String translated, String english) {
-        if (translated == null || translated.isBlank() || translated.equalsIgnoreCase(english)) {
-            return english;
+    /** {@code Чаризард (Charizard)}; just the second name when there is no translation or it is the same. */
+    static String both(String own, String second) {
+        if (own == null || own.isBlank() || own.equalsIgnoreCase(second)) {
+            return second;
         }
-        return translated + " (" + english + ")";
+        return own + " (" + second + ")";
     }
 }

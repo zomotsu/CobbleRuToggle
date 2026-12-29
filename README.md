@@ -1,52 +1,50 @@
-# CobbleRuToggle
+# Cobblemon Dual Names
 
-![CobbleRuToggle: Russian Cobblemon, names in RU or EN](docs/cover.jpg)
+![Cobblemon Dual Names: one Charizard and its names in six languages](docs/cover.jpg)
 
-Client-side mod for Minecraft 1.21.1 (NeoForge and Fabric) that shows **Cobblemon** names in your language or in English, and finds them by **either name** whichever one is shown: type `charizard` and get Чаризард. If you like, it can also show both at once: `Чаризард (Charizard)`.
+*Called CobbleRuToggle before 3.0.0. Your settings are kept.*
 
-Made for players who want the interface and descriptions in their own language but need English names for wiki lookups, trading, and competitive play. It works with every language Cobblemon is translated into. For Russian it also brings its own translations of **Cobblemon** and **56 Cobblemon addons**. When the Minecraft client language is English, the mod has nothing to do.
+Client-side mod for Minecraft 1.21.1 (NeoForge and Fabric) that shows **Cobblemon** names in the language of the game, in a **second language of your choice**, or in both at once: `Charizard (リザードン)`.
 
-| Pokémon names: RU or EN | English moves, Russian descriptions |
+- **Play in English?** Give your Pokémon their Japanese, French, German, Korean or Chinese names, and leave everything else in English.
+- **Play in another language?** Keep the menus and descriptions in it, and see the English names you need for a wiki, for trading and for competitive play.
+
+Search finds things by either name, whichever is shown.
+
+| Pokémon names | Moves |
 |:---:|:---:|
-| ![Pikachu and Charmander with Russian and English names](docs/names.jpg) | ![The summary screen with Russian and English move names](docs/moves.jpg) |
+| ![Pikachu and Squirtle with English and Japanese names](docs/names.jpg) | ![The summary screen with English and Japanese moves](docs/moves.jpg) |
 
 ## Features
 
-- **Three choices for each category**: game language, both, or English (no restart required — resources reload automatically):
-  - **Pokémon names** (including regional/alternate forms)
-  - **Move names** (move descriptions stay in your language)
-  - **Ability names** (ability descriptions stay in your language)
-  - **Held and battle item names** (held items, berries, gems, plates, orbs, drives, mega stones; Poké Balls, food, and potions stay in your language)
-  - **Natures** and the mints named after them
-- **Search in both languages**: whichever name is shown, the PC, the Pokédex, the creative inventory, and JEI find things by the name in your language and by the English one. Nothing extra appears on the screen, and it can be turned off in the settings.
-- **Quick switch key** (`F8`, can be changed in Controls): switches all names to English and back without changing the settings.
-- **Your own names**: put them in `config/cobblerutoggle/<language>.json` and they win over everything else. The file is picked up as soon as you save it; a `README.txt` in that folder shows an example.
-- **List of untranslated texts**: give **Controls → CobbleRuToggle → Save untranslated texts** a key, and it writes everything in Cobblemon and its addons that still has no translation to `config/cobblerutoggle/untranslated_<language>.json`, ready to be translated in your own dictionary.
-- **Russian translations**: Cobblemon and 56 addons, including menus, prompts, and descriptions.
-- **Movable built-in resource pack**: the `CobbleRuToggle` pack is enabled out of the box and starts at the top. It cannot be switched off in **Options → Resource Packs**, but it is not locked in place: move another Russian resource pack above it to let that pack take priority.
-- **Client-side only**: does not need to be installed on servers.
+- **18 languages for the names**: English, German, Spanish (Spain, Ecuador), French (France, Canada), Italian, Japanese, Korean, Portuguese (Brazil, Portugal), Russian, Thai, Ukrainian, Vietnamese and Chinese (Simplified, Traditional, Hong Kong). The names come from Cobblemon itself. A name that a language does not have stays as it was.
+- **Three choices for each category**: game language, second language or both. No restart, the resources reload by themselves.
+  - **Pokémon names** (including regional and alternate forms)
+  - **Moves**, **abilities** and **natures** (their descriptions stay in the game language)
+  - **Held and battle items** (berries, gems, plates, orbs, mega stones; Poké Balls, food and medicine stay in the game language)
+- **Search by any name**: the PC, the Pokédex, the creative inventory and JEI know the name in the game language, in the second language and in English. Nothing extra appears on the screen.
+- **One key for all names** (`F8`, can be changed in Controls): to the second language and back, without changing the settings.
+- **Your own names**: put them in `config/cobblerutoggle/<game language>.json` and they win over everything else. The file is picked up as soon as you save it; a `README.txt` in that folder shows an example.
+- **List of untranslated texts**: give **Controls → Cobblemon Dual Names → Save untranslated texts** a key, and it writes everything in Cobblemon and its addons that has no translation yet to a file, ready for your own dictionary.
+- **Bonus: a full Russian translation** of Cobblemon and 56 addons, including menus and descriptions. The complete list is in [CREDITS.md](CREDITS.md).
+- **Client-side only**: servers do not need it.
 
-![The settings screen: every row shows an example of the names](docs/settings.jpg)
+| Settings | Choose a language |
+|:---:|:---:|
+| ![The settings: a card shows every name as it will look](docs/settings.jpg) | ![The list of languages, each with its name for Charizard](docs/languages.jpg) |
 
 ## Requirements
 
-- **Minecraft**: `1.21.1`
-- **Mod Loader**, one of:
-  - NeoForge `21.1.267` or newer
-  - Fabric Loader `0.17.2` or newer with Fabric API. Forge Config API Port is bundled in the jar; Mod Menu is optional and opens the config screen
-- **Required Mod**: Cobblemon `1.8.x`
+- **Minecraft** `1.21.1` and **Cobblemon** `1.8.x`
+- NeoForge `21.1.267` or newer, **or** Fabric Loader `0.17.2` or newer with Fabric API. Forge Config API Port is bundled in the Fabric jar; Mod Menu is optional and opens the settings
 
-## Installation & Usage
+## Installation
 
-1. Place the `.jar` for your loader (`cobblerutoggle-neoforge-…` or `cobblerutoggle-fabric-…`) into your `.minecraft/mods` folder.
-2. Launch Minecraft in any language except English.
-3. The built-in **CobbleRuToggle** pack is already enabled. To give another resource pack priority, move it above CobbleRuToggle in **Options → Resource Packs**.
-4. Open **Mods → CobbleRuToggle → Config** (on Fabric this needs Mod Menu; or edit `config/cobblerutoggle-client.toml`) to switch each category to **Game language**, **Both**, or **English** (`NATIVE`, `BOTH`, and `EN` in the file).
-5. Press `F8` in the world to switch all names to English and back.
+1. Put the `.jar` for your loader (`cobblemon-dual-names-neoforge-…` or `cobblemon-dual-names-fabric-…`) into your `mods` folder. If you have an old `cobblerutoggle-…` file there, delete it.
+2. Open **Mods → Cobblemon Dual Names → Config** (on Fabric this needs Mod Menu; or edit `config/cobblerutoggle-client.toml`) and choose your second language. Until you do, it is English, or Japanese when the game itself is in English.
+3. Choose for each category what to show, or press `F8` in the world to switch all names.
 
-## Translated Mods
-
-Includes original Russian translations for **57 mod namespaces** (Cobblemon + 56 addons). See [CREDITS.md](CREDITS.md) for the complete list.
+The built-in resource pack of the mod is always on. To give another language pack priority, move it above **Cobblemon Dual Names** in **Options → Resource Packs**.
 
 ## Support
 
@@ -60,15 +58,15 @@ Released under the [MIT License](LICENSE). Copyright © 2026 Zomotsu.
 
 ## Русский
 
-**CobbleRuToggle** — клиентский мод для Minecraft 1.21.1 (NeoForge и Fabric), который показывает названия Cobblemon на языке игры или на английском и находит их **по любому из двух названий**: введите `charizard` и найдёте Чаризарда. Если хочется, может показывать и оба сразу: `Чаризард (Charizard)`. Для русского языка в нём есть свой перевод **Cobblemon** и **56 аддонов**. С другими языками работает переключение названий. На английском клиенте моду делать нечего.
+**Cobblemon Dual Names** (до версии 3.0.0 назывался CobbleRuToggle) показывает названия Cobblemon на языке игры, на втором языке, который вы выберете, или на обоих сразу: `Чаризард (Charizard)`. Клиентский мод для Minecraft 1.21.1, NeoForge и Fabric. Ваши настройки сохранятся.
 
-- Позволяет отдельно выбирать язык (**язык игры, оба или английский**) для **названий покемонов**, **атак**, **способностей**, **характеров** и **боевых/удерживаемых предметов** через меню **Моды → CobbleRuToggle → Настройки** (на Fabric нужен Mod Menu; перезагрузка ресурсов происходит автоматически).
-- Клавиша `F8` в мире переключает все названия на английский и обратно и не меняет настройки. Её можно сменить в настройках управления.
-- Поиск понимает оба языка: в ПК, Покедексе, творческом инвентаре и JEI «чаризард» и `charizard` находят одно и то же, какое бы название ни показывалось. На экране при этом ничего лишнего нет, а в настройках поиск на двух языках можно выключить.
-- Свои названия можно вписать в `config/cobblerutoggle/ru_ru.json`: они важнее всего остального и подхватываются сразу после сохранения. Пример лежит рядом, в `README.txt`.
-- Нашли аддон без перевода? Назначьте клавишу действию **Управление → CobbleRuToggle → Сохранить непереведённое**: все такие тексты запишутся в `config/cobblerutoggle/untranslated_ru_ru.json`, откуда их можно перенести в свой словарь.
-- Интерфейс, подсказки и описания всегда остаются на языке игры.
-- Встроенный ресурспак **CobbleRuToggle** включён сразу после установки. Отключить его в меню **Настройки → Наборы ресурсов** нельзя, но он не закреплён: поставьте другой русификатор выше, и приоритет будет у него. Чтобы убрать перевод полностью, удалите мод.
-- Полный список всех 57 переведённых пространств имён приведён в [CREDITS.md](CREDITS.md).
+- **Полный русский перевод** Cobblemon и 56 аддонов, вместе с меню и описаниями. Список в [CREDITS.md](CREDITS.md).
+- **Второй язык на выбор**: английский, японский, французский и другие, всего 18 языков. Пока вы ничего не выбрали, это английский.
+- Язык выбирается отдельно для **покемонов**, **приёмов**, **способностей**, **характеров** и **предметов**: **Моды → Cobblemon Dual Names → Настройки** (на Fabric нужен Mod Menu).
+- `F8` в мире переключает все названия на второй язык и обратно, настройки при этом не меняются.
+- **Поиск по любому названию** в ПК, Покедексе, творческом инвентаре и JEI: «чаризард» и `charizard` находят одно и то же.
+- Свои названия можно вписать в `config/cobblerutoggle/ru_ru.json`, пример лежит рядом, в `README.txt`.
+- Нашли аддон без перевода? Назначьте клавишу действию **Управление → Cobblemon Dual Names → Сохранить непереведённое**, и все такие тексты запишутся в файл.
+- Если у вас остался старый файл `cobblerutoggle-…`, удалите его из папки `mods`.
 
 Мод бесплатный. Если он вам нравится, можно [поддержать меня на Boosty](https://boosty.to/zomotsu).

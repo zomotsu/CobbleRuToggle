@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 public final class TogglePackResources extends AbstractPackResources {
     private static final Pattern LANG_FILE = Pattern.compile("lang/([a-z0-9_]+)\\.json");
     private static final byte[] MCMETA =
-            "{\"pack\":{\"pack_format\":34,\"description\":\"CobbleRuToggle\"}}".getBytes(StandardCharsets.UTF_8);
+            ("{\"pack\":{\"pack_format\":34,\"description\":\"" + CobbleRuToggle.NAME + "\"}}").getBytes(StandardCharsets.UTF_8);
 
     public TogglePackResources(PackLocationInfo location) {
         super(location);
